@@ -52,4 +52,19 @@ struct EtFsSuperBlock {
     uint32_t root_inode;
     uint32_t first_data_block;
     uint8_t _pad(4096 - 36);
-}
+};
+static_assert(sizeof(EtFsSuperBlock) == 4096);
+
+struct EtFsInode {
+    uint16_t mode;
+    uint16_t uid;
+    uint32_t size;
+    uint32_t atime;
+    uint32_t mtime;
+    uint32_t ctime;
+    uint32_t nlinks;
+    uint32_t direct[ETFS_DIRECT_BLOCKS];
+    uint32_t indirect;
+    uint8_t _pad[128 - 80];
+};
+static_assert(sizeof(EtFsInode) == 128);
